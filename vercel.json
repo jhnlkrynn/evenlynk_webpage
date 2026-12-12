@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "*.php": {
+      "runtime": "vercel-php@0.7.4"
+    }
+  },
+  "routes": [
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/outputs/(.*)", "dest": "/outputs/$1" },
+    { "src": "/activity.php", "dest": "/activity.php" },
+    { "src": "/upload.php", "dest": "/upload.php" },
+    { "src": "/(.*)", "dest": "/index.php" }
+  ]
+}
