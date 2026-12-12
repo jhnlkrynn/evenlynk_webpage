@@ -95,29 +95,24 @@ include __DIR__ . '/includes/header.php';
                 <a class="link-underline link-underline--dark" href="index.php#outputs">Show all</a>
             </div>
         <?php else: ?>
-            <div class="carousel" data-carousel>
-                <div class="carousel-track">
-                    <?php foreach ($list as $a):
-                        $file = output_file($a);
-                        $thumb = file_kind($file) === 'image' ? $file : 'assets/img/output-default.png';
-                    ?>
-                        <a class="project" href="activity.php?id=<?= (int) $a['id'] ?>">
-                            <span class="project-img"><img src="<?= e($thumb) ?>" alt="" loading="lazy"></span>
-                            <span class="project-body">
-                                <span class="eyebrow eyebrow--gold"><?= e($ACTIVITY_TYPES[$a['type']] ?? $a['type']) ?> &middot; No. <?= sprintf('%02d', $a['id']) ?></span>
-                                <span class="project-title"><?= e($a['title']) ?></span>
-                                <span class="project-text"><?= e($a['summary']) ?></span>
-                                <?php if ($a['date'] !== ''): ?>
-                                    <span class="project-date"><?= e(nice_date($a['date'])) ?></span>
-                                <?php endif; ?>
-                            </span>
-                            <span class="circle-btn" aria-hidden="true">&rarr;</span>
-                        </a>
-                    <?php endforeach; ?>
-                </div>
-                <?php if (count($list) > 1): ?>
-                    <div class="dots" role="tablist" aria-label="Choose a project"></div>
-                <?php endif; ?>
+            <div class="project-list">
+                <?php foreach ($list as $a):
+                    $file = output_file($a);
+                    $thumb = file_kind($file) === 'image' ? $file : 'assets/img/output-default.png';
+                ?>
+                    <a class="project" href="activity.php?id=<?= (int) $a['id'] ?>">
+                        <span class="project-img"><img src="<?= e($thumb) ?>" alt="" loading="lazy"></span>
+                        <span class="project-body">
+                            <span class="eyebrow eyebrow--gold"><?= e($ACTIVITY_TYPES[$a['type']] ?? $a['type']) ?> &middot; No. <?= sprintf('%02d', $a['id']) ?></span>
+                            <span class="project-title"><?= e($a['title']) ?></span>
+                            <span class="project-text"><?= e($a['summary']) ?></span>
+                            <?php if ($a['date'] !== ''): ?>
+                                <span class="project-date"><?= e(nice_date($a['date'])) ?></span>
+                            <?php endif; ?>
+                        </span>
+                        <span class="circle-btn" aria-hidden="true">&rarr;</span>
+                    </a>
+                <?php endforeach; ?>
             </div>
         <?php endif; ?>
     </div>
@@ -134,9 +129,13 @@ include __DIR__ . '/includes/header.php';
         <ul class="members">
             <?php foreach ($TEAM as $m): ?>
                 <li class="member">
-                    <svg class="member-icon" viewBox="0 0 40 40" aria-hidden="true">
-                        <circle cx="20" cy="12" r="8"/><path d="M4 38c0-9 7-15 16-15s16 6 16 15z"/>
-                    </svg>
+                    <?php if (!empty($m['photo'])): ?>
+                        <img class="member-photo" src="<?= e($m['photo']) ?>" alt="<?= e($m['name']) ?>" loading="lazy">
+                    <?php else: ?>
+                        <svg class="member-icon" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle cx="20" cy="12" r="8"/><path d="M4 38c0-9 7-15 16-15s16 6 16 15z"/>
+                        </svg>
+                    <?php endif; ?>
                     <h3><?= e($m['name']) ?></h3>
                     <p><?= e($m['role']) ?></p>
                 </li>
@@ -144,30 +143,5 @@ include __DIR__ . '/includes/header.php';
         </ul>
     </div>
 </section>
-
-<script>
-/* Outputs carousel: one project per slide, dots to jump between them. */
-document.querySelectorAll('[data-carousel]').forEach(function (c) {
-    var track = c.querySelector('.carousel-track');
-    var dots = c.querySelector('.dots');
-    if (!dots) return;
-    var slides = track.children;
-    for (var i = 0; i < slides.length; i++) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'Project ' + (i + 1));
-        b.addEventListener('click', (function (n) {
-            return function () { track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
-        })(i));
-        dots.appendChild(b);
-    }
-    function mark() {
-        var n = Math.round(track.scrollLeft / track.clientWidth);
-        [].forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === n); });
-    }
-    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
-    mark();
-});
-</script>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

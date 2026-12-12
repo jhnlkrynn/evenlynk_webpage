@@ -30,5 +30,13 @@
         <?php endif; ?>
     </div>
 </footer>
+<script>
+document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+        var t = document.getElementById('nav-toggle');
+        if (t) t.checked = false;
+    });
+});
+</script>
 </body>
 </html>

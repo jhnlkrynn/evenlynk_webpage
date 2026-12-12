@@ -46,11 +46,11 @@ const TEAM_NAME = 'LinkTech';
 const PROJECT_TITLE = 'Evenlynk: A Multi-Vendor, On-Demand Event Services Booking Platform with Real-Time Booking Management and Commission-Based Analytics';
 
 $TEAM = [
-    ['name' => 'Naicel Apolona',       'role' => 'Chief Executive Officer / Founder'],
-    ['name' => 'John Luke Reynon',     'role' => 'Chief Technology Officer'],
-    ['name' => 'Jessa Mae Codizal',    'role' => 'Chief Administrative Officer'],
-    ['name' => 'Kaye Cee Cagula',      'role' => 'Chief Marketing Officer'],
-    ['name' => 'Bien Paulo Hipolito',  'role' => 'Chief Financial Officer'],
+    ['name' => 'Naicel Apolona',       'role' => 'Chief Executive Officer / Founder', 'photo' => 'assets/img/team/apolona.jpg'],
+    ['name' => 'John Luke Reynon',     'role' => 'Chief Technology Officer',          'photo' => 'assets/img/team/reynon.jpg'],
+    ['name' => 'Jessa Mae Codizal',    'role' => 'Chief Administrative Officer',      'photo' => 'assets/img/team/codizal.jpg'],
+    ['name' => 'Kaye Cee Cagula',      'role' => 'Chief Marketing Officer',           'photo' => 'assets/img/team/cagula.jpg'],
+    ['name' => 'Bien Paulo Hipolito',  'role' => 'Chief Financial Officer',           'photo' => 'assets/img/team/hipolito.jpg'],
 ];
 
 /* Footer icons. Fill in a link to show its icon; empty ones are hidden. */
