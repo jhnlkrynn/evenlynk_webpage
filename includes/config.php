@@ -15,7 +15,8 @@ if (is_file(__DIR__ . '/secret.php')) {
     require __DIR__ . '/secret.php';
 }
 if (!defined('UPLOAD_PASSWORD')) {
-    define('UPLOAD_PASSWORD', '');
+    $envPass = getenv('UPLOAD_PASSWORD');
+    define('UPLOAD_PASSWORD', $envPass !== false ? $envPass : '');
 }
 
 const DATA_FILE   = __DIR__ . '/../data/activities.json';
