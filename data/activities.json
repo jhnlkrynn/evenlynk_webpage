@@ -38,5 +38,25 @@
         "description": "A video walkthrough of the Occasia prototype, a multi-vendor event services booking platform for decoration, serving staff, and dishwashing services.\r\n\r\nCustomer side:\r\n• Landing page with how it works (Search, Book, Manage, Enjoy) and customer reviews\r\n• Browse Services with category filters, location, price range, and vendor cards with ratings and starting prices\r\n• 3-step booking (Event Details, Services, Summary) with an event calendar, a mix-and-match service selector, and a live price estimate showing fixed rates and the reservation fee\r\n• Customer dashboard with upcoming bookings, notifications, and real-time booking status tracking (Submitted, Under Review, Confirmed, In Progress, Completed)\r\n\r\nVendor side:\r\n• Vendor dashboard with total services, active bookings, earnings, ratings, and monthly earnings chart\r\n• Availability calendar for blocking/unblocking dates\r\n\r\nVendor Admin (business owner):\r\n• Upcoming events, inventory alerts, and payment overview\r\n• Staff assignment per booking with a staff roster and double-booking flags\r\n\r\nSuper Admin (platform):\r\n• Vendor approvals, categories, commission, analytics, and dispute management\r\n\r\nLogin supports four roles: Customer, Vendor, Vendor Admin, and Super Admin.",
         "link": "https://drive.google.com/file/d/18_f2tE_a6sg4VWgw6lRcAM4kvq-zPcmg/view?usp=sharing",
         "file": "04-linktech-occasia-prototype-process.mp4"
+    },
+    {
+        "id": 5,
+        "title": "Assignment 7 - Value Proposition",
+        "type": "activity",
+        "date": "2026-10-10",
+        "summary": "A multi-vendor event services booking platform that connects customers with local event service providers for easier event planning and coordination.",
+        "description": "Occasia is a multi-vendor, on-demand event services booking platform developed by LinkTech. It aims to simplify event planning by connecting customers with local service providers, including caterers, decorators, serving staff, and other event-related businesses.\r\n\r\nThe platform allows customers to search, browse, compare, and book different event services in one place while providing local businesses with greater visibility and an organized way to manage incoming bookings.\r\n\r\nOccasia focuses on convenience, variety, and organized event coordination. It will initially serve customers and event service providers in Nasugbu, Lian, and Tuy, Batangas.\r\n\r\nIts goal is to make every event easier to plan and every local provider easier to find.",
+        "link": "https://drive.google.com/file/d/1C5smtkLX0hWQvVFLjspoK818BExRX1HM/view?usp=sharing",
+        "file": "05-linktech-occasia-value-proposition.pdf"
+    },
+    {
+        "id": 6,
+        "title": "Assignment 8 - Market Analysis",
+        "type": "documentation",
+        "date": "2026-10-19",
+        "summary": "Market analysis of EVENLYNK, a multi-vendor event services booking platform.",
+        "description": "This document presents the market analysis of EVENLYNK, a multi-vendor, on-demand event services booking platform developed by LinkTech.\r\n\r\nIt covers the product's market boundaries and structure, target end-users, industry analysis, key competitors, and market size estimation. The platform initially targets Nasugbu, Lian, and Tuy, Batangas, focusing on decoration and catering services.\r\n\r\nThe analysis identifies potential customers and independent event service providers, examines existing competitors such as Eventory and Eventchy, and evaluates market opportunities for EVENLYNK.\r\n\r\nBased on the market size estimation, the platform has an estimated Total Addressable Market (TAM) of ₱404 million, a Serviceable Available Market (SAM) of ₱161.6 million, and a first-year Serviceable Obtainable Market (SOM) of ₱8.08 million in bookings.\r\n\r\nThis market analysis serves as a foundation for evaluating the business potential, target market, competitive positioning, and revenue opportunities of EVENLYNK.",
+        "link": "https://drive.google.com/file/d/1EFRU3IbtUAq5MLn4KbunMbDGWTHz6Ffj/view?usp=sharing",
+        "file": "06-linktech-evenlynk-market-analysis.pdf"
     }
 ]
