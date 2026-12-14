@@ -174,7 +174,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $list[$index] = $f;
             }
-            save_activities($list);
+            if (!save_activities($list)) {
+                go('upload.php', 'Could not save to data/activities.json (the server filesystem is read-only).', 'err');
+            }
             go('upload.php', '“' . $f['title'] . '” was saved.');
         }
     }

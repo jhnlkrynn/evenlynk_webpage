@@ -15,8 +15,14 @@ if (is_file(__DIR__ . '/secret.php')) {
     require __DIR__ . '/secret.php';
 }
 if (!defined('UPLOAD_PASSWORD')) {
-    $envPass = $_ENV['UPLOAD_PASSWORD'] ?? $_SERVER['UPLOAD_PASSWORD'] ?? getenv('UPLOAD_PASSWORD');
-    define('UPLOAD_PASSWORD', is_string($envPass) ? $envPass : '');
+    $envPass = '';
+    foreach ([$_ENV['UPLOAD_PASSWORD'] ?? '', $_SERVER['UPLOAD_PASSWORD'] ?? '', getenv('UPLOAD_PASSWORD')] as $candidate) {
+        if (is_string($candidate) && $candidate !== '') {
+            $envPass = $candidate;
+            break;
+        }
+    }
+    define('UPLOAD_PASSWORD', $envPass);
 }
 
 const DATA_FILE   = __DIR__ . '/../data/activities.json';
